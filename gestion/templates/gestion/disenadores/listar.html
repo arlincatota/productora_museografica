@@ -1,0 +1,75 @@
+{% extends 'gestion/plantilla_maestra.html' %}
+
+{% block titulo %}Diseñadores | Productora Museográfica{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Diseñadores</h1>
+    <p class="text-muted mb-0">
+      Responsables de desarrollar los módulos interactivos.
+    </p>
+  </div>
+
+  <a href="{% url 'gestion:nuevo_disenador' %}"
+     class="btn btn-primary">
+    <i class="bi bi-person-plus" aria-hidden="true"></i>
+    Nuevo diseñador
+  </a>
+</div>
+
+<section class="panel p-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Nombres</th>
+          <th scope="col">Apellidos</th>
+          <th scope="col">Correo electrónico</th>
+          <th scope="col">Teléfono</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for disenador in disenadores %}
+          <tr>
+            <td>{{ disenador.id }}</td>
+            <td>{{ disenador.nombres }}</td>
+            <td>{{ disenador.apellidos }}</td>
+            <td>{{ disenador.correo }}</td>
+            <td>{{ disenador.telefono|default:"Sin registrar" }}</td>
+
+            <td>
+              <div class="d-flex gap-2">
+                <a href="{% url 'gestion:editar_disenador' disenador.pk %}"
+                   class="btn btn-outline-primary btn-sm">
+                  Editar
+                </a>
+
+                <form method="post"
+                      action="{% url 'gestion:eliminar_disenador' disenador.pk %}"
+                      class="form-eliminar"
+                      data-nombre="{{ disenador }}">
+                  {% csrf_token %}
+
+                  <button type="submit" class="btn btn-outline-danger btn-sm">
+                    Eliminar
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+              Todavía no hay diseñadores registrados.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

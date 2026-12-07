@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de gestión de módulos museográficos">
+
+  <title>{% block titulo %}Productora Museográfica{% endblock %}</title>
+
+  <link rel="stylesheet"
+        href="{% static 'gestion/adminhmd/assets/css/bootstrap.min.css' %}">
+
+  <link rel="stylesheet"
+        href="{% static 'gestion/adminhmd/assets/vendors/bootstrap-icons/bootstrap-icons.css' %}">
+
+  <link rel="stylesheet"
+        href="{% static 'gestion/adminhmd/assets/css/style.css' %}">
+
+  {% block estilos %}{% endblock %}
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar"
+           id="adminSidebar"
+           aria-label="Menú principal">
+
+      <div class="sidebar-header">
+        <a class="brand-mark"
+           href="{% url 'gestion:inicio' %}"
+           aria-label="Ir al inicio">
+
+          <span class="brand-icon">
+            <i class="bi bi-building" aria-hidden="true"></i>
+          </span>
+
+          <span class="brand-copy">
+            <span class="brand-title">Museográfica</span>
+            <span class="brand-subtitle">Gestión de contenidos</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}"
+        href="{% url 'gestion:inicio' %}">
+
+          <span class="nav-icon">
+            <i class="bi bi-speedometer2" aria-hidden="true"></i>
+          </span>
+
+          <span class="nav-text">Inicio</span>
+        </a>
+
+        <a class="nav-link {% if request.resolver_match.url_name == 'listar_disenadores' or request.resolver_match.url_name == 'nuevo_disenador' or request.resolver_match.url_name == 'editar_disenador' %}active{% endif %}"
+           href="{% url 'gestion:listar_disenadores' %}">
+
+          <span class="nav-icon">
+            <i class="bi bi-people" aria-hidden="true"></i>
+          </span>
+
+          <span class="nav-text">Diseñadores</span>
+        </a>
+
+        <a class="nav-link {% if request.resolver_match.url_name == 'listar_museos' or request.resolver_match.url_name == 'nuevo_museo' or request.resolver_match.url_name == 'editar_museo' %}active{% endif %}"
+           href="{% url 'gestion:listar_museos' %}">
+
+          <span class="nav-icon">
+            <i class="bi bi-building" aria-hidden="true"></i>
+          </span>
+
+          <span class="nav-text">Museos</span>
+        </a>
+
+        <a class="nav-link {% if request.resolver_match.url_name == 'listar_modulos' or request.resolver_match.url_name == 'nuevo_modulo' or request.resolver_match.url_name == 'editar_modulo' %}active{% endif %}"
+           href="{% url 'gestion:listar_modulos' %}">
+
+          <span class="nav-icon">
+            <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+          </span>
+
+          <span class="nav-text">Módulos interactivos</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <img class="avatar-img avatar-md sidebar-user-avatar"
+             src="{% static 'gestion/adminhmd/assets/images/avatar/avatar.jpg' %}"
+             alt="Avatar del sistema">
+
+        <strong>
+          {% if user.is_authenticated %}
+            {{ user.get_username }}
+          {% else %}
+            Visitante
+          {% endif %}
+        </strong>
+
+        <small>Productora Museográfica</small>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span class="sidebar-footer-text">Gestión de entregas</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white">
+        <div class="container-fluid px-3 px-lg-4">
+
+          <button class="sidebar-toggle"
+                  type="button"
+                  data-sidebar-toggle
+                  aria-controls="adminSidebar"
+                  aria-expanded="true"
+                  aria-label="Abrir o cerrar menú">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <span class="ms-3 fw-semibold d-none d-md-inline">
+            Productora de Contenidos Museográficos
+          </span>
+
+          <div class="navbar-actions ms-auto">
+            <button class="icon-button theme-toggle"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Cambiar tema"
+                    title="Cambiar tema">
+
+              <i class="bi bi-moon-stars"
+                 data-theme-icon
+                 aria-hidden="true"></i>
+            </button>
+
+            <a class="btn btn-outline-primary btn-sm"
+               href="{% url 'admin:index' %}">
+              Administración
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          {% block contenido %}
+          {% endblock %}
+        </div>
+      </main>
+
+      <footer class="admin-footer">
+        <div class="container-fluid px-3 px-lg-4">
+          <span>
+            Productora Museográfica · {% now "Y" %}
+          </span>
+
+          <span>
+            Plantilla adminHMD desarrollada por
+            <a href="https://github.com/HasanMahmudDev"
+               target="_blank"
+               rel="noopener noreferrer">
+              Md. Hasan Mahmud
+            </a>
+            · Distribuida por
+            <a href="https://themewagon.com"
+               target="_blank"
+               rel="noopener noreferrer">
+              ThemeWagon
+            </a>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{% static 'gestion/adminhmd/assets/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'gestion/adminhmd/assets/js/main.js' %}"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+
+  {% if messages %}
+    <div id="mensajes-django" hidden>
+      {% for mensaje in messages %}
+        <div data-tipo="{{ mensaje.tags }}">{{ mensaje }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <script>
+    async function mostrarMensajes() {
+      const mensajes = document.querySelectorAll(
+        "#mensajes-django > div"
+      );
+
+      for (const mensaje of mensajes) {
+        const esError = mensaje.dataset.tipo === "error";
+
+        await Swal.fire({
+          title: esError ? "No se pudo completar" : "Operación realizada",
+          text: mensaje.textContent,
+          icon: esError ? "error" : "success",
+          confirmButtonText: "Aceptar"
+        });
+      }
+    }
+
+    if (typeof Swal !== "undefined") {
+      mostrarMensajes();
+    }
+
+    document.querySelectorAll(".form-eliminar").forEach((formulario) => {
+      formulario.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+
+        const nombre = formulario.dataset.nombre;
+
+        if (typeof Swal === "undefined") {
+          if (window.confirm("¿Eliminar a " + nombre + "?")) {
+            formulario.submit();
+          }
+          return;
+        }
+
+        const resultado = await Swal.fire({
+          title: "¿Eliminar registro?",
+          text: "Vas a eliminar a " + nombre + ".",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonText: "Sí, eliminar",
+          cancelButtonText: "Cancelar",
+          confirmButtonColor: "#dc3545",
+          cancelButtonColor: "#6c757d"
+        });
+
+        if (resultado.isConfirmed) {
+          formulario.submit();
+        }
+      });
+    });
+  </script>
+
+  {% block scripts %}
+  {% endblock %}
+</body>
+</html>
